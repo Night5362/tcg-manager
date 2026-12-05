@@ -921,7 +921,7 @@ function tsDraw(e,rows,o){var W=1080,H=564,S=2,c=document.createElement('canvas'
  var rw=200;x.fillStyle='#E0A030';x.font='13px '+F;tsSp(x,'PLAYER STANDINGS',tx,44,5);
  x.fillStyle='#F4F0E8';x.fillText(cvFit(x,o.tn||o.pn,W-tx-rw-40,50,F,'bold'),tx,98);
  var rd=rows.map(function(r){return +r.rd}).filter(function(n){return n>0}),ds={};e.rs.forEach(function(r){ds[r.date]=1});var nd=Object.keys(ds).length;
- var l2=['Day '+(nd>1?'1–'+nd:'1'),'Round '+(rd.length?Math.min.apply(null,rd):1)+'→ Round '+(rd.length?Math.max.apply(null,rd):rows.length),'Players'].join(' · ');
+ var l2=['Day '+(nd>1?'1–'+nd:'1'),'Round '+(rd.length?Math.min.apply(null,rd):1)+'→ Round '+(rd.length?Math.max.apply(null,rd):rows.length),'Final'].join(' · ');
  x.fillStyle='#A09B8C';[o.en,l2,tsDate(e.a,e.b)].forEach(function(t,i){x.fillText(cvFit(x,t,W-tx-rw-40,20,F,''),tx,137+i*26)});
  x.textAlign='right';x.fillStyle='#8C887E';x.font='12px '+F;tsSp(x,'PLAYER RECORD',1050,44,4,'right');x.fillStyle='#F4F0E8';x.font='bold 38px '+F;x.fillText(rec,1050,86);x.fillStyle='#E0A030';x.font='14px '+F;x.fillText(pts+' pts',1050,108);x.textAlign='left';
  var RX=20,RY=238,RW=1040,RH=262;x.save();x.beginPath();x.rect(RX,RY,RW,RH);x.clip();x.fillStyle='#0D0C14';x.fillRect(RX,RY,RW,RH);

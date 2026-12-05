@@ -937,7 +937,7 @@ function tsDraw(e,rows,o){var W=1080,H=564,S=2,c=document.createElement('canvas'
  rows.forEach(function(r,i){var row=i<6?0:1,col=i%6,cx=X0+col*ST,cy=RY+(row?118:12),ang=(row?4:6)*Math.PI/180,im=o.op[i],fc=RC[r.res]||'#C8AA6E';
   x.save();x.translate(cx+CW/2,cy+CH/2);x.rotate(ang);x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=10;x.fillStyle=fc;cvRR(x,-CW/2,-CH/2,CW,CH,9);x.fill();x.shadowBlur=0;
   x.save();cvRR(x,-CW/2+3,-CH/2+3,CW-6,CH-6,7);x.clip();if(im&&im._f)tsFace(x,im,-CW/2+3,-CH/2+3,CW-6,CH-6,(i===rows.length-1||i===5||i===11)?.5:.3);else if(im)tsCover(x,im,-CW/2+3,-CH/2+3,CW-6,CH-6,.12,1.35);else{x.fillStyle='#1E1D26';x.fillRect(-CW/2,-CH/2,CW,CH);x.fillStyle='#C8AA6E';x.font='bold 30px '+F;x.textAlign='center';x.fillText((r.game==='符文戰場'?lgShort(r.opp):r.opp).slice(0,1)||'?',0,10);x.textAlign='left'}
-  x.fillStyle=fc;x.globalAlpha=.22;x.fillRect(-CW/2,-CH/2,CW,CH);x.globalAlpha=1;x.restore();
+  var hx=parseInt(fc.slice(1),16),rgb=(hx>>16&255)+','+(hx>>8&255)+','+(hx&255),gg=x.createLinearGradient(-CW*.25,CH/2,CW*.15,-CH*.15);gg.addColorStop(0,'rgba('+rgb+',.72)');gg.addColorStop(.5,'rgba('+rgb+',.3)');gg.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=gg;x.fillRect(-CW/2,-CH/2,CW,CH);x.restore();
   x.strokeStyle=fc;x.lineWidth=3;cvRR(x,-CW/2+1.5,-CH/2+1.5,CW-3,CH-3,8);x.stroke();x.restore()});
  x.restore();x.strokeStyle='rgba(200,170,110,.25)';x.lineWidth=1;x.strokeRect(RX+.5,RY+.5,RW-1,RH-1);
  x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,520,W,1);x.fillStyle='#9A968C';x.font='12px '+F;tsSp(x,(o.tn||'Grimoire Manager').toUpperCase(),W/2,550,5,'center');
